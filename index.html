@@ -270,6 +270,14 @@
       .entry-date { color: #999; font-size: 0.82rem; }
       .skills-wrap { grid-template-columns: 1fr; }
     }
+
+    /* ── Co-author links ── */
+    .paper-authors a.coauthor {
+      font-weight: 600;
+      text-decoration: underline;
+      color: inherit;
+    }
+    .paper-authors a.coauthor:hover { color: #FF8200; }
   </style>
 </head>
 <body>
@@ -887,6 +895,28 @@
 <footer class="site-footer">
   © 2026 Sehoon Kim (김세훈) · Built with GitHub Pages
 </footer>
+
+<script>
+  const COAUTHORS = {
+    "Yeong Jae Kim":   "https://kimyj.com/",
+    "Jinseong Park":   "https://sites.google.com/site/jinseongpark83/home",
+    "Changkeun Lee":   "https://changkeunlee.super.site/",
+    "Jiheum Yeon":     "https://sites.google.com/view/jyeon",
+    "Ju Hyun Pyun":    "https://sites.google.com/site/juhyunpyun/home",
+    "Hyejin Lee":      "https://sites.google.com/view/hyejinlee",
+  };
+
+  document.querySelectorAll('.paper-authors').forEach(el => {
+    let html = el.innerHTML;
+    for (const [name, url] of Object.entries(COAUTHORS)) {
+      if (!url) continue;
+      html = html.split(name).join(
+        `<a class="coauthor" href="${url}" target="_blank">${name}</a>`
+      );
+    }
+    el.innerHTML = html;
+  });
+</script>
 
 </body>
 </html>
